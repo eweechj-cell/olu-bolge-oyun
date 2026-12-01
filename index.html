@@ -6,58 +6,70 @@
 <title>Ölü Bölge: Son Direniş</title>
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; margin: 0; padding: 0; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #090c10; font-family: system-ui, -apple-system, sans-serif; color: #f3f4f6; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #07090d; font-family: system-ui, -apple-system, sans-serif; color: #f3f4f6; }
   canvas { display: block; width: 100%; height: 100%; }
 
   #hud { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 10; gap: 8px; }
-  .panel { background: rgba(13, 18, 26, 0.86); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 8px 12px; font-size: 12px; backdrop-filter: blur(4px); }
-  .bar-wrap { width: 125px; height: 8px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; margin-top: 4px; }
-  .bar-hp { height: 100%; width: 100%; background: #22c55e; transition: width 0.1s; }
+  .panel { background: rgba(12, 16, 24, 0.88); border: 1px solid rgba(255,255,255,0.13); border-radius: 12px; padding: 8px 11px; font-size: 11px; backdrop-filter: blur(4px); }
+  .bar-wrap { width: 122px; height: 8px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+  .bar-hp { height: 100%; width: 100%; background: #ef4444; transition: width 0.1s; }
   .bar-st { height: 100%; width: 100%; background: #38bdf8; transition: width 0.1s; }
   .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-  .tag { padding: 2px 6px; border-radius: 99px; font-size: 9px; font-weight: 800; letter-spacing: 0.4px; }
-  .tag-vip { background: rgba(250,204,21,0.2); color: #facc15; border: 1px solid rgba(250,204,21,0.5); }
-  .tag-pass { background: rgba(168,85,247,0.22); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.5); }
-  .tag-duo { background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.5); }
+  .tag { padding: 2px 6px; border-radius: 99px; font-size: 9px; font-weight: 800; }
+  .tag-prem { background: rgba(250,204,21,0.22); color: #facc15; border: 1px solid rgba(250,204,21,0.55); }
+  .tag-lite { background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.5); }
+  .tag-free { background: rgba(74,222,128,0.2); color: #86efac; border: 1px solid rgba(74,222,128,0.45); }
 
-  #overlay { position: fixed; inset: 0; background: radial-gradient(circle at top, #18202c 0%, #07090d 85%); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 30; padding: 16px; text-align: center; overflow-y: auto; }
-  #overlay h1 { font-size: 26px; color: #ef4444; margin-bottom: 4px; letter-spacing: 0.6px; text-shadow: 0 2px 14px rgba(239,68,68,0.45); }
-  .sub-title { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
-  .wallet-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
-  .w-pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 99px; padding: 5px 12px; font-size: 12px; font-weight: 700; }
+  #overlay { position: fixed; inset: 0; background: radial-gradient(circle at top, #1b1622 0%, #06080c 85%); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; z-index: 30; padding: 14px; text-align: center; overflow-y: auto; }
+  #overlay h1 { font-size: 24px; color: #ef4444; margin-top: 4px; margin-bottom: 2px; letter-spacing: 0.5px; }
+  .sub-title { font-size: 11px; color: #cbd5e1; margin-bottom: 10px; }
+  .wallet-bar { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .w-pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 99px; padding: 4px 10px; font-size: 11px; font-weight: 700; }
 
-  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; width: 100%; max-width: 340px; }
-  .btn-start { grid-column: span 2; background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; border: none; border-radius: 13px; padding: 15px 20px; font-size: 17px; font-weight: 800; cursor: pointer; touch-action: manipulation; box-shadow: 0 6px 24px rgba(239,68,68,0.42); }
-  .btn-card { background: #141b26; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 12px 10px; font-size: 13px; font-weight: 800; cursor: pointer; touch-action: manipulation; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 360px; padding-bottom: 16px; }
+  .btn-start { grid-column: span 2; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; border: 1px solid #fca5a5; border-radius: 13px; padding: 14px 18px; font-size: 16px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .btn-card { background: #121822; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); border-radius: 11px; padding: 10px 8px; font-size: 12px; font-weight: 800; cursor: pointer; touch-action: manipulation; display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .btn-card span { font-size: 10px; font-weight: 600; color: #94a3b8; }
-  .btn-vip { border-color: rgba(250,204,21,0.55); background: linear-gradient(145deg, #272010, #16181f); color: #facc15; }
-  .btn-pass { border-color: rgba(168,85,247,0.55); background: linear-gradient(145deg, #231433, #151722); color: #d8b4fe; }
-  .btn-shop { border-color: rgba(34,197,94,0.45); color: #86efac; }
-  .btn-duo { border-color: rgba(56,189,248,0.45); color: #7dd3fc; }
+  .btn-prem { border-color: rgba(250,204,21,0.6); color: #facc15; background: linear-gradient(145deg, #272010, #12161f); }
+  .btn-wheel { border-color: rgba(249,115,22,0.6); color: #fdba74; background: linear-gradient(145deg, #28170e, #12161f); }
+  .btn-garage { border-color: rgba(56,189,248,0.55); color: #7dd3fc; }
+  .btn-pass { border-color: rgba(192,132,252,0.55); color: #e9d5ff; }
   .btn-start:active, .btn-card:active { transform: scale(0.97); }
 
-  .modal { position: fixed; inset: 0; background: rgba(4, 6, 10, 0.9); display: none; align-items: center; justify-content: center; z-index: 45; padding: 16px; }
-  .modal-box { width: 100%; max-width: 380px; max-height: 85vh; overflow-y: auto; background: #121822; border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 16px; text-align: left; }
-  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .modal-head h2 { font-size: 18px; }
-  .close-x { background: #1e293b; color: #fff; border: none; border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .modal { position: fixed; inset: 0; background: rgba(3, 5, 9, 0.92); display: none; align-items: center; justify-content: center; z-index: 45; padding: 14px; }
+  .modal-box { width: 100%; max-width: 390px; max-height: 86vh; overflow-y: auto; background: #101620; border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 15px; text-align: left; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; position: sticky; top: 0; background: #101620; padding-bottom: 6px; z-index: 2; }
+  .modal-head h2 { font-size: 16px; }
+  .close-x { background: #1e293b; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
 
-  .row-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .row-info { font-size: 12px; }
-  .row-info strong { display: block; font-size: 13px; color: #f8fafc; margin-bottom: 2px; }
-  .row-info small { color: #94a3b8; font-size: 11px; }
-  .act-btn { background: #facc15; color: #111827; border: none; border-radius: 9px; padding: 8px 11px; font-size: 11px; font-weight: 800; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+  .row-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .row-info { font-size: 11px; }
+  .row-info strong { display: block; font-size: 12px; color: #f8fafc; margin-bottom: 2px; }
+  .row-info small { color: #94a3b8; font-size: 10px; }
+  .act-btn { background: #facc15; color: #111827; border: none; border-radius: 8px; padding: 7px 10px; font-size: 10px; font-weight: 800; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
   .act-btn.blue { background: #38bdf8; }
   .act-btn.purple { background: #c084fc; }
   .act-btn.green { background: #4ade80; }
+  .act-btn.orange { background: #fb923c; }
   .act-btn.done { background: #334155; color: #cbd5e1; }
 
-  #joy-zone { position: fixed; left: 18px; bottom: 18px; width: 130px; height: 130px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); z-index: 20; }
-  #joy-knob { position: absolute; left: 40px; top: 40px; width: 50px; height: 50px; border-radius: 50%; background: rgba(239,68,68,0.65); border: 2px solid #fca5a5; }
-  #fire-btn { position: fixed; right: 22px; bottom: 24px; width: 90px; height: 90px; border-radius: 50%; background: rgba(239,68,68,0.78); border: 2px solid #fecaca; color: #fff; font-weight: 800; font-size: 15px; z-index: 20; display: flex; align-items: center; justify-content: center; }
-  #dash-btn { position: fixed; right: 124px; bottom: 30px; width: 62px; height: 62px; border-radius: 50%; background: rgba(56,189,248,0.68); border: 2px solid #bae6fd; color: #fff; font-weight: 700; font-size: 12px; z-index: 20; display: flex; align-items: center; justify-content: center; }
-  #weapon-btn { position: fixed; right: 22px; bottom: 126px; padding: 8px 12px; border-radius: 10px; background: rgba(30,41,59,0.92); border: 1px solid rgba(255,255,255,0.22); color: #f8fafc; font-size: 12px; font-weight: 700; z-index: 20; }
-  #pause-btn { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 9px; background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.18); color: #e2e8f0; font-size: 11px; font-weight: 700; z-index: 22; }
+  .wheel-stage { text-align: center; background: #0a0e15; border: 1px solid rgba(249,115,22,0.35); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  .wheel-car-preview { height: 76px; display: flex; align-items: center; justify-content: center; margin: 8px 0; }
+  .wheel-result { font-size: 13px; font-weight: 800; color: #fdba74; min-height: 20px; margin-bottom: 10px; }
+
+  .car-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .car-tile { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; }
+  .car-tile.selected { border-color: #38bdf8; background: rgba(56,189,248,0.12); }
+
+  .pay-box { background: #0a0e14; border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 16px; max-width: 340px; width: 100%; }
+  .pay-price { font-size: 22px; font-weight: 900; color: #facc15; margin: 8px 0; }
+
+  #joy-zone { position: fixed; left: 18px; bottom: 18px; width: 126px; height: 126px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); z-index: 20; }
+  #joy-knob { position: absolute; left: 38px; top: 38px; width: 50px; height: 50px; border-radius: 50%; background: rgba(239,68,68,0.7); border: 2px solid #fca5a5; }
+  #fire-btn { position: fixed; right: 20px; bottom: 22px; width: 88px; height: 88px; border-radius: 50%; background: rgba(220,38,38,0.82); border: 2px solid #fecaca; color: #fff; font-weight: 900; font-size: 14px; z-index: 20; display: flex; align-items: center; justify-content: center; }
+  #dash-btn { position: fixed; right: 118px; bottom: 28px; width: 60px; height: 60px; border-radius: 50%; background: rgba(56,189,248,0.7); border: 2px solid #bae6fd; color: #fff; font-weight: 800; font-size: 11px; z-index: 20; display: flex; align-items: center; justify-content: center; }
+  #weapon-btn { position: fixed; right: 20px; bottom: 120px; padding: 8px 11px; border-radius: 10px; background: rgba(30,41,59,0.92); border: 1px solid rgba(255,255,255,0.22); color: #f8fafc; font-size: 11px; font-weight: 800; z-index: 20; }
+  #pause-btn { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 9px; background: rgba(15,23,42,0.88); border: 1px solid rgba(255,255,255,0.18); color: #e2e8f0; font-size: 11px; font-weight: 700; z-index: 22; }
 </style>
 </head>
 <body>
@@ -67,17 +79,18 @@
   <div class="panel">
     <div><strong>CAN</strong> <span id="hp-txt">100</span></div>
     <div class="bar-wrap"><div class="bar-hp" id="hp-bar"></div></div>
-    <div style="margin-top:5px;"><strong>KOŞU</strong></div>
+    <div style="margin-top:4px;"><strong>KOŞU</strong></div>
     <div class="bar-wrap"><div class="bar-st" id="st-bar"></div></div>
     <div class="badges">
-      <span id="hud-vip" class="tag tag-vip" style="display:none;">VIP</span>
-      <span id="hud-pass" class="tag tag-pass" style="display:none;">ELİT PASS</span>
-      <span id="hud-duo" class="tag tag-duo" style="display:none;">DUO AKTİF</span>
+      <span id="hud-prem" class="tag tag-prem" style="display:none;">PREM VIP</span>
+      <span id="hud-lite" class="tag tag-lite" style="display:none;">UCUZ ÜYE</span>
+      <span id="hud-free" class="tag tag-free" style="display:none;">ÜCRETSİZ</span>
+      <span id="hud-zone" class="tag tag-free">SIĞINAKTA</span>
     </div>
   </div>
   <div class="panel" style="text-align:right;">
     <div>HURDA: <strong id="scrap-txt" style="color:#facc15;">0</strong></div>
-    <div>LEŞ: <strong id="kills-txt" style="color:#f87171;">0</strong> | DALGA <strong id="wave-txt" style="color:#38bdf8;">1</strong></div>
+    <div>LEŞ: <strong id="kills-txt" style="color:#f87171;">0</strong> | DALGA <strong id="wave-txt" style="color:#fb923c;">1</strong></div>
     <div>SÜRE: <strong id="time-txt">00:00</strong></div>
   </div>
 </div>
@@ -90,90 +103,96 @@
 
 <div id="overlay">
   <h1>ÖLÜ BÖLGE: SON DİRENİŞ</h1>
-  <div id="menu-desc" class="sub-title">Açık dünya hayatta kalma • VIP • Royale Pass • Duo Takım</div>
+  <div id="menu-desc" class="sub-title">AŞIRI ZOR MOD • 25 Araç • 6.000 Hurda Çarkı • RP 50</div>
   <div class="wallet-bar">
     <div class="w-pill" style="color:#facc15;">HURDA: <span id="menu-scrap">0</span></div>
-    <div class="w-pill" style="color:#d8b4fe;">PASS SV: <span id="menu-pass-lv">1</span> (<span id="menu-rp">0</span> RP)</div>
-    <div class="w-pill" style="color:#f87171;">REKOR LEŞ: <span id="menu-best">0</span></div>
+    <div class="w-pill" style="color:#e9d5ff;">RP SV: <span id="menu-rp-lv">1</span>/50 (<span id="menu-rp">0</span> RP)</div>
+    <div class="w-pill" style="color:#7dd3fc;">ARAÇ: <span id="menu-car-name">Hurda Kasa</span></div>
   </div>
   <div class="menu-grid">
-    <button id="start-btn" class="btn-start" type="button">OYUNA BAŞLA</button>
-    <button id="open-vip" class="btn-card btn-vip" type="button">VIP ÜYELİK<span id="vip-card-sub">Pasif • Dokun Aç</span></button>
-    <button id="open-pass" class="btn-card btn-pass" type="button">ROYALE PASS<span id="pass-card-sub">Seviye 1 Ödülleri</span></button>
-    <button id="open-shop" class="btn-card btn-shop" type="button">ATÖLYE & SİLAH<span>Kalıcı Güçlendirme</span></button>
-    <button id="open-duo" class="btn-card btn-duo" type="button">DUO TAKIM<span id="duo-card-sub">Yoldaş: Kapalı</span></button>
+    <button id="start-btn" class="btn-start" type="button">AŞIRI ZOR MODDA BAŞLA</button>
+    <button id="open-mem" class="btn-card btn-prem" type="button">ÜYELİKLER<span>50 TL • 20 TL • Bedava</span></button>
+    <button id="open-wheel" class="btn-card btn-wheel" type="button">6K HURDA ÇARKI<span>25 Araç Çekilişi</span></button>
+    <button id="open-garage" class="btn-card btn-garage" type="button">GARAJ (25 ARAÇ)<span id="garage-sub">1/25 Açık</span></button>
+    <button id="open-pass" class="btn-card btn-pass" type="button">ROYALE PASS (50)<span id="pass-sub">Seviye 1 / 50</span></button>
   </div>
 </div>
 
-<div id="modal-vip" class="modal">
+<div id="modal-mem" class="modal">
   <div class="modal-box" style="border-color:rgba(250,204,21,0.5);">
     <div class="modal-head">
-      <h2 style="color:#facc15;">VIP ÜYELİK AYRICALIKLARI</h2>
-      <button class="close-x" data-close="modal-vip" type="button">KAPAT</button>
+      <h2 style="color:#facc15;">ÜYELİK PAKETLERİ</h2>
+      <button class="close-x" data-close="modal-mem" type="button">KAPAT</button>
     </div>
     <div class="row-item">
       <div class="row-info">
-        <strong>Altın VIP Paketi</strong>
-        <small>+50 Max Can, +%35 Silah Hasarı, +%15 Hız, +%50 Hurda & Altın Mermi</small>
+        <strong>Premium VIP • 50 TL</strong>
+        <small>+80 Can, +%45 Hasar, +%25 Hız, +2.500 Hurda & Altın Zırh</small>
       </div>
-      <button id="toggle-vip-btn" class="act-btn" type="button">AKTİF ET</button>
+      <button id="buy-prem-btn" class="act-btn" type="button">50 TL AL</button>
     </div>
     <div class="row-item">
       <div class="row-info">
-        <strong>VIP Günlük Destek Paketi</strong>
-        <small>Anında +250 Hurda ve Tam Can takviyesi al</small>
+        <strong>Ucuz Üyelik • 20 TL</strong>
+        <small>+35 Can, +%20 Hasar, +%12 Hız & +800 Hurda</small>
       </div>
-      <button id="vip-gift-btn" class="act-btn green" type="button">+250 HURDA AL</button>
+      <button id="buy-lite-btn" class="act-btn blue" type="button">20 TL AL</button>
     </div>
+    <div class="row-item">
+      <div class="row-info">
+        <strong>Ücretsiz Paket • Bedava (0 TL)</strong>
+        <small>Başlangıç dayanıklılığı ve +300 Hurda desteği</small>
+      </div>
+      <button id="claim-free-btn" class="act-btn green" type="button">BEDAVA AL</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-wheel" class="modal">
+  <div class="modal-box" style="border-color:rgba(249,115,22,0.55);">
+    <div class="modal-head">
+      <h2 style="color:#fdba74;">6.000 HURDA ARAÇ ÇARKI</h2>
+      <button class="close-x" data-close="modal-wheel" type="button">KAPAT</button>
+    </div>
+    <div class="wheel-stage">
+      <div style="font-size:11px;color:#94a3b8;">Çark Bedeli: <strong style="color:#facc15;">6.000 HURDA</strong> • Mevcut: <strong id="wheel-scrap" style="color:#facc15;">0</strong></div>
+      <div class="wheel-car-preview"><canvas id="wheel-canvas" width="160" height="72"></canvas></div>
+      <div id="wheel-result" class="wheel-result">25 farklı araç modelinden birini çıkar!</div>
+      <button id="spin-wheel-btn" class="act-btn orange" style="padding:10px 18px;font-size:12px;" type="button">6.000 HURDA İLE ÇEVİR</button>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;line-height:1.4;">Zaten açık olan bir araç çıkarsa yerine otomatik <strong>+2.000 Hurda</strong> iade edilir. Tüm 25 model garajda görünür.</div>
+  </div>
+</div>
+
+<div id="modal-garage" class="modal">
+  <div class="modal-box" style="border-color:rgba(56,189,248,0.5);">
+    <div class="modal-head">
+      <h2 style="color:#7dd3fc;">GARAJ • 25 ARAÇ MODELİ</h2>
+      <button class="close-x" data-close="modal-garage" type="button">KAPAT</button>
+    </div>
+    <div id="car-grid" class="car-grid"></div>
   </div>
 </div>
 
 <div id="modal-pass" class="modal">
-  <div class="modal-box" style="border-color:rgba(168,85,247,0.5);">
+  <div class="modal-box" style="border-color:rgba(192,132,252,0.5);">
     <div class="modal-head">
-      <h2 style="color:#d8b4fe;">ROYALE PASS (SEZON 1)</h2>
+      <h2 style="color:#e9d5ff;">ROYALE PASS (SV. 1 - 50)</h2>
       <button class="close-x" data-close="modal-pass" type="button">KAPAT</button>
     </div>
-    <div class="row-item">
-      <div class="row-info">
-        <strong>Elit Royale Pass Durumu</strong>
-        <small>Çift RP kazanımı + Özel Elit Ödül Yolu açılır</small>
-      </div>
-      <button id="toggle-pass-btn" class="act-btn purple" type="button">ELİT AÇ</button>
-    </div>
-    <div id="pass-tiers"></div>
+    <div id="rp-list"></div>
   </div>
 </div>
 
-<div id="modal-shop" class="modal">
-  <div class="modal-box" style="border-color:rgba(34,197,94,0.45);">
-    <div class="modal-head">
-      <h2 style="color:#86efac;">SİLAH & YÜKSELTME ATÖLYESİ</h2>
-      <button class="close-x" data-close="modal-shop" type="button">KAPAT</button>
-    </div>
-    <div id="shop-items"></div>
-  </div>
-</div>
-
-<div id="modal-duo" class="modal">
-  <div class="modal-box" style="border-color:rgba(56,189,248,0.45);">
-    <div class="modal-head">
-      <h2 style="color:#7dd3fc;">DUO TAKIM ARKADAŞI</h2>
-      <button class="close-x" data-close="modal-duo" type="button">KAPAT</button>
-    </div>
-    <div class="row-item">
-      <div class="row-info">
-        <strong>Saha Yoldaşı (Komando Bot)</strong>
-        <small>Seninle birlikte hareket eder ve yakındaki zombilere otomatik ateş açar</small>
-      </div>
-      <button id="toggle-duo-btn" class="act-btn blue" type="button">ÇAĞIR</button>
-    </div>
-    <div class="row-item">
-      <div class="row-info">
-        <strong>Yoldaş Silah Gücü (Sv.<span id="duo-lv-txt">1</span>)</strong>
-        <small>Takım arkadaşının atış hızını ve hasarını artırır (120 Hurda)</small>
-      </div>
-      <button id="up-duo-btn" class="act-btn" type="button">GELİŞTİR</button>
+<div id="modal-pay" class="modal">
+  <div class="pay-box">
+    <div style="font-size:14px;font-weight:900;color:#facc15;">ÜYELİK SATIN ALMA ONAYI</div>
+    <div id="pay-title" style="font-size:13px;color:#e2e8f0;margin-top:6px;"></div>
+    <div id="pay-price" class="pay-price"></div>
+    <div style="font-size:11px;color:#94a3b8;margin-bottom:12px;">Play Store yayınında Play Billing ile çalışır; şu an onayladığında üyelik anında tanımlanır.</div>
+    <div style="display:flex;gap:8px;">
+      <button id="pay-ok" class="act-btn green" style="flex:1;padding:9px;" type="button">ONAYLA VE AKTİF ET</button>
+      <button class="close-x" data-close="modal-pay" type="button">İPTAL</button>
     </div>
   </div>
 </div>
@@ -191,33 +210,122 @@
   resize();
   window.addEventListener('resize', resize);
 
+  const CAR_MODELS = [
+    { id: 1,  name: 'Hurda Kasa',      shape: 'sedan',   color: '#64748b', spd: 230, dmg: 1.00 },
+    { id: 2,  name: 'Çöl Kırıcı',      shape: 'buggy',   color: '#eab308', spd: 265, dmg: 1.08 },
+    { id: 3,  name: 'Kızıl Interceptor', shape: 'sport',   color: '#ef4444', spd: 285, dmg: 1.12 },
+    { id: 4,  name: 'Gece Hayaleti',   shape: 'coupe',   color: '#1e293b', spd: 290, dmg: 1.15 },
+    { id: 5,  name: 'Buzul Vagon',     shape: 'wagon',   color: '#38bdf8', spd: 255, dmg: 1.18 },
+    { id: 6,  name: 'Demir Kamyonet',  shape: 'pickup',  color: '#78716c', spd: 245, dmg: 1.25 },
+    { id: 7,  name: 'Zehirli Viper',   shape: 'sport',   color: '#22c55e', spd: 295, dmg: 1.22 },
+    { id: 8,  name: 'Alev Kapanı',     shape: 'muscle',  color: '#f97316', spd: 275, dmg: 1.30 },
+    { id: 9,  name: 'Mor Fırtına',     shape: 'coupe',   color: '#a855f7', spd: 280, dmg: 1.28 },
+    { id: 10, name: 'Kutup Jeep',      shape: 'jeep',    color: '#e2e8f0', spd: 260, dmg: 1.32 },
+    { id: 11, name: 'Batağın Kralı',   shape: 'buggy',   color: '#15803d', spd: 270, dmg: 1.35 },
+    { id: 12, name: 'Altın Kobra',     shape: 'sport',   color: '#facc15', spd: 305, dmg: 1.40 },
+    { id: 13, name: 'Kanlı Kasa',      shape: 'muscle',  color: '#b91c1c', spd: 285, dmg: 1.42 },
+    { id: 14, name: 'Siber Kalkan',    shape: 'wagon',   color: '#06b6d4', spd: 275, dmg: 1.45 },
+    { id: 15, name: 'Kaya Ezici',      shape: 'truck',   color: '#57534e', spd: 240, dmg: 1.55 },
+    { id: 16, name: 'Neon Avcı',       shape: 'coupe',   color: '#ec4899', spd: 310, dmg: 1.48 },
+    { id: 17, name: 'Gölge Akrep',     shape: 'sport',   color: '#4c1d95', spd: 315, dmg: 1.52 },
+    { id: 18, name: 'Kül Devriyesi',   shape: 'jeep',    color: '#9a3412', spd: 280, dmg: 1.58 },
+    { id: 19, name: 'Tuzlu Kırbaç',    shape: 'buggy',   color: '#f43f5e', spd: 300, dmg: 1.60 },
+    { id: 20, name: 'Çelik Kartal',    shape: 'pickup',  color: '#94a3b8', spd: 275, dmg: 1.68 },
+    { id: 21, name: 'Plazma Kurdu',    shape: 'sport',   color: '#818cf8', spd: 325, dmg: 1.75 },
+    { id: 22, name: 'Kıyamet Tırı',    shape: 'truck',   color: '#dc2626', spd: 265, dmg: 1.90 },
+    { id: 23, name: 'Karanlık Lord',   shape: 'muscle',  color: '#0f172a', spd: 320, dmg: 1.95 },
+    { id: 24, name: 'Şafak Yıldızı',   shape: 'coupe',   color: '#fbbf24', spd: 335, dmg: 2.05 },
+    { id: 25, name: 'Son Direniş X1',  shape: 'hyper',   color: '#34d399', spd: 350, dmg: 2.25 }
+  ];
+
   const defaultSave = {
-    vip: false,
-    elitePass: false,
-    duoActive: true,
-    duoLv: 1,
-    scrap: 150,
+    premVip: false,
+    liteMem: false,
+    freeClaimed: false,
+    scrap: 6500,
     rp: 0,
-    bestKills: 0,
-    dmgLv: 1,
-    hpLv: 1,
-    spdLv: 1,
-    plasmaUnlocked: false,
-    claimedPass: {}
+    selectedCar: 1,
+    unlockedCars: [1]
   };
 
   let save = Object.assign({}, defaultSave);
   try {
-    const raw = localStorage.getItem('olu_bolge_full_v1');
+    const raw = localStorage.getItem('olu_bolge_hard_v1');
     if (raw) save = Object.assign({}, defaultSave, JSON.parse(raw));
   } catch (e) {}
+  if (!Array.isArray(save.unlockedCars) || !save.unlockedCars.length) save.unlockedCars = [1];
 
   function persist() {
-    try { localStorage.setItem('olu_bolge_full_v1', JSON.stringify(save)); } catch (e) {}
-    refreshMenus();
+    try { localStorage.setItem('olu_bolge_hard_v1', JSON.stringify(save)); } catch (e) {}
+    refreshUI();
   }
 
-  const WORLD_SIZE = 2400;
+  function drawCarShape(c, shape, color, w, h) {
+    c.save();
+    c.fillStyle = color;
+    c.strokeStyle = '#f8fafc';
+    c.lineWidth = 1.6;
+    if (shape === 'sport' || shape === 'hyper') {
+      c.beginPath();
+      c.moveTo(w * 0.55, 0);
+      c.lineTo(-w * 0.45, -h * 0.48);
+      c.lineTo(-w * 0.55, 0);
+      c.lineTo(-w * 0.45, h * 0.48);
+      c.closePath();
+      c.fill(); c.stroke();
+    } else if (shape === 'truck' || shape === 'pickup') {
+      c.fillRect(-w * 0.5, -h * 0.48, w, h * 0.96);
+      c.strokeRect(-w * 0.5, -h * 0.48, w, h * 0.96);
+      c.fillStyle = '#0f172a';
+      c.fillRect(w * 0.05, -h * 0.34, w * 0.32, h * 0.68);
+    } else if (shape === 'buggy') {
+      c.beginPath();
+      c.ellipse(0, 0, w * 0.48, h * 0.36, 0, 0, Math.PI * 2);
+      c.fill(); c.stroke();
+    } else {
+      c.beginPath();
+      c.roundRect(-w * 0.48, -h * 0.42, w * 0.96, h * 0.84, 5);
+      c.fill(); c.stroke();
+    }
+    // Tekerlek izleri / tekerlekler
+    c.fillStyle = '#090d16';
+    const wx = w * 0.32, wy = h * 0.48;
+    c.fillRect(-wx - 4, -wy - 2, 8, 4);
+    c.fillRect(wx - 4, -wy - 2, 8, 4);
+    c.fillRect(-wx - 4, wy - 2, 8, 4);
+    c.fillRect(wx - 4, wy - 2, 8, 4);
+    c.restore();
+  }
+
+  function getCar() {
+    return CAR_MODELS.find(m => m.id === save.selectedCar) || CAR_MODELS[0];
+  }
+  function getMaxHp() {
+    let hp = 90;
+    if (save.freeClaimed) hp += 15;
+    if (save.liteMem) hp += 35;
+    if (save.premVip) hp += 80;
+    return hp;
+  }
+  function getSpeed() {
+    let spd = getCar().spd;
+    if (save.liteMem) spd *= 1.12;
+    if (save.premVip) spd *= 1.25;
+    return spd;
+  }
+  function getDmgMult() {
+    let mult = getCar().dmg;
+    if (save.liteMem) mult *= 1.20;
+    if (save.premVip) mult *= 1.45;
+    return mult;
+  }
+  function getRpLevel() {
+    return Math.min(50, Math.floor(save.rp / 80) + 1);
+  }
+
+  const WORLD_SIZE = 2600;
+  const SAFE_ZONE = { x: WORLD_SIZE / 2, y: WORLD_SIZE / 2, r: 210 };
+
   let running = false;
   let rafId = null;
   let lastTime = 0;
@@ -225,151 +333,122 @@
   let spawnTimer = 0;
   let shotCooldown = 0;
   let dashCooldown = 0;
-  let duoCooldown = 0;
 
-  const baseWeapons = [
-    { id: 'pistol', name: 'TABANCA', delay: 0.22, dmg: 28, speed: 700, spread: 0.04, pellets: 1, color: '#fde047' },
-    { id: 'shotgun', name: 'POMPALI', delay: 0.62, dmg: 21, speed: 620, spread: 0.24, pellets: 5, color: '#fb923c' },
-    { id: 'rifle', name: 'TÜFEK', delay: 0.11, dmg: 19, speed: 800, spread: 0.07, pellets: 1, color: '#38bdf8' },
-    { id: 'plasma', name: 'PLAZMA', delay: 0.16, dmg: 42, speed: 880, spread: 0.03, pellets: 2, color: '#e879f9' }
+  const weapons = [
+    { name: 'TABANCA', delay: 0.24, dmg: 22, speed: 700, spread: 0.05, pellets: 1, color: '#fde047' },
+    { name: 'POMPALI', delay: 0.68, dmg: 17, speed: 620, spread: 0.26, pellets: 5, color: '#fb923c' },
+    { name: 'TÜFEK',   delay: 0.13, dmg: 15, speed: 790, spread: 0.09, pellets: 1, color: '#38bdf8' }
   ];
   let weaponIdx = 0;
 
-  function activeWeapons() {
-    return save.plasmaUnlocked ? baseWeapons : baseWeapons.slice(0, 3);
-  }
-
   const player = {
-    x: WORLD_SIZE / 2,
-    y: WORLD_SIZE / 2,
-    r: 16,
-    hp: 100,
-    maxHp: 100,
+    x: SAFE_ZONE.x,
+    y: SAFE_ZONE.y,
+    r: 18,
+    hp: 90,
+    maxHp: 90,
     stamina: 100,
     kills: 0,
-    aimAngle: 0,
-    speed: 215
+    aimAngle: 0
   };
 
-  const ally = {
-    x: WORLD_SIZE / 2 + 45,
-    y: WORLD_SIZE / 2 + 45,
-    r: 14,
-    angle: 0
-  };
-
-  function getMaxHp() {
-    return 100 + (save.hpLv - 1) * 25 + (save.vip ? 50 : 0);
-  }
-  function getMoveSpeed() {
-    const base = 210 + (save.spdLv - 1) * 14;
-    return save.vip ? Math.round(base * 1.15) : base;
-  }
-  function getDmgMult() {
-    return (1 + (save.dmgLv - 1) * 0.2) * (save.vip ? 1.35 : 1);
+  function inSafeZone() {
+    return Math.hypot(player.x - SAFE_ZONE.x, player.y - SAFE_ZONE.y) <= SAFE_ZONE.r;
   }
 
-  function refreshMenus() {
+  function refreshUI() {
+    const car = getCar();
+    const rpLv = getRpLevel();
     document.getElementById('menu-scrap').textContent = save.scrap;
-    const passLv = Math.min(10, Math.floor(save.rp / 100) + 1);
-    document.getElementById('menu-pass-lv').textContent = passLv;
+    document.getElementById('wheel-scrap').textContent = save.scrap;
+    document.getElementById('menu-rp-lv').textContent = rpLv;
     document.getElementById('menu-rp').textContent = save.rp;
-    document.getElementById('menu-best').textContent = save.bestKills;
+    document.getElementById('menu-car-name').textContent = car.name;
+    document.getElementById('garage-sub').textContent = `${save.unlockedCars.length}/25 Açık`;
+    document.getElementById('pass-sub').textContent = `Seviye ${rpLv} / 50`;
 
-    document.getElementById('vip-card-sub').textContent = save.vip ? 'AKTİF (+%35 Güç)' : 'Pasif • Dokun Aç';
-    document.getElementById('pass-card-sub').textContent = save.elitePass ? `Elit Aktif • Sv.${passLv}` : `Ücretsiz • Sv.${passLv}`;
-    document.getElementById('duo-card-sub').textContent = save.duoActive ? `Yoldaş Aktif (Sv.${save.duoLv})` : 'Yoldaş: Kapalı';
+    document.getElementById('hud-prem').style.display = save.premVip ? 'inline-block' : 'none';
+    document.getElementById('hud-lite').style.display = save.liteMem ? 'inline-block' : 'none';
+    document.getElementById('hud-free').style.display = save.freeClaimed ? 'inline-block' : 'none';
 
-    document.getElementById('hud-vip').style.display = save.vip ? 'inline-block' : 'none';
-    document.getElementById('hud-pass').style.display = save.elitePass ? 'inline-block' : 'none';
-    document.getElementById('hud-duo').style.display = save.duoActive ? 'inline-block' : 'none';
+    const pBtn = document.getElementById('buy-prem-btn');
+    pBtn.textContent = save.premVip ? 'AKTİF (50 TL)' : '50 TL AL';
+    pBtn.className = save.premVip ? 'act-btn done' : 'act-btn';
 
-    const vipBtn = document.getElementById('toggle-vip-btn');
-    vipBtn.textContent = save.vip ? 'AKTİF (KAPAT)' : 'AKTİF ET';
-    vipBtn.className = save.vip ? 'act-btn green' : 'act-btn';
+    const lBtn = document.getElementById('buy-lite-btn');
+    lBtn.textContent = save.liteMem ? 'AKTİF (20 TL)' : '20 TL AL';
+    lBtn.className = save.liteMem ? 'act-btn done' : 'act-btn blue';
 
-    const passBtn = document.getElementById('toggle-pass-btn');
-    passBtn.textContent = save.elitePass ? 'ELİT AKTİF' : 'ELİT AÇ';
-    passBtn.className = save.elitePass ? 'act-btn green' : 'act-btn purple';
+    const fBtn = document.getElementById('claim-free-btn');
+    fBtn.textContent = save.freeClaimed ? 'ALINDI' : 'BEDAVA AL';
+    fBtn.className = save.freeClaimed ? 'act-btn done' : 'act-btn green';
 
-    const duoBtn = document.getElementById('toggle-duo-btn');
-    duoBtn.textContent = save.duoActive ? 'SAHADA (KAPAT)' : 'ÇAĞIR';
-    duoBtn.className = save.duoActive ? 'act-btn green' : 'act-btn blue';
-    document.getElementById('duo-lv-txt').textContent = save.duoLv;
-
-    renderShop();
-    renderPass();
+    renderGarage();
+    renderPass50();
   }
 
-  function renderShop() {
-    const box = document.getElementById('shop-items');
-    const items = [
-      { key: 'dmg', title: `Silah Hasarı (Sv.${save.dmgLv})`, desc: 'Tüm silahların vuruş gücünü +%20 artırır', cost: save.dmgLv * 100 },
-      { key: 'hp', title: `Zırh & Can (Sv.${save.hpLv})`, desc: 'Maksimum canı +25 artırır', cost: save.hpLv * 90 },
-      { key: 'spd', title: `Çeviklik & Hız (Sv.${save.spdLv})`, desc: 'Hareket hızını kalıcı artırır', cost: save.spdLv * 85 },
-      { key: 'plasma', title: 'Ağır Plazma Tüfeği', desc: save.plasmaUnlocked ? 'Açıldı! Oyun içinde silah tuşuyla seç' : 'Çift plazma atan özel 4. silahı açar', cost: 250, owned: save.plasmaUnlocked }
-    ];
-    box.innerHTML = '';
-    items.forEach(it => {
-      const row = document.createElement('div');
-      row.className = 'row-item';
-      row.innerHTML = `<div class="row-info"><strong>${it.title}</strong><small>${it.desc}</small></div>`;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = it.owned ? 'act-btn done' : 'act-btn';
-      btn.textContent = it.owned ? 'AÇIK' : `${it.cost} HURDA`;
-      btn.onclick = () => {
-        if (it.owned || save.scrap < it.cost) return;
-        save.scrap -= it.cost;
-        if (it.key === 'dmg') save.dmgLv++;
-        if (it.key === 'hp') save.hpLv++;
-        if (it.key === 'spd') save.spdLv++;
-        if (it.key === 'plasma') save.plasmaUnlocked = true;
-        persist();
-      };
-      row.appendChild(btn);
-      box.appendChild(row);
-    });
-  }
+  function renderGarage() {
+    const grid = document.getElementById('car-grid');
+    grid.innerHTML = '';
+    CAR_MODELS.forEach(m => {
+      const unlocked = save.unlockedCars.includes(m.id);
+      const selected = save.selectedCar === m.id;
+      const tile = document.createElement('div');
+      tile.className = 'car-tile' + (selected ? ' selected' : '');
 
-  function renderPass() {
-    const box = document.getElementById('pass-tiers');
-    const currentLv = Math.min(10, Math.floor(save.rp / 100) + 1);
-    const tiers = [
-      { lv: 1, title: 'Seviye 1 • Başlangıç İkmal', reward: '+100 Hurda', scrap: 100, eliteOnly: false },
-      { lv: 2, title: 'Seviye 2 • Elit Zırh Desteği', reward: '+150 Hurda + Can Takviyesi', scrap: 150, eliteOnly: true },
-      { lv: 3, title: 'Seviye 3 • Avcı Ödülü', reward: '+200 Hurda', scrap: 200, eliteOnly: false },
-      { lv: 4, title: 'Seviye 4 • Plazma Çekirdeği', reward: 'Plazma Tüfeği + 200 Hurda', scrap: 200, eliteOnly: true, unlockPlasma: true },
-      { lv: 5, title: 'Seviye 5 • Kıdemli Direnişçi', reward: '+350 Hurda', scrap: 350, eliteOnly: false }
-    ];
-    box.innerHTML = '';
-    tiers.forEach(t => {
-      const unlocked = currentLv >= t.lv && (!t.eliteOnly || save.elitePass);
-      const claimed = !!save.claimedPass[t.lv];
-      const row = document.createElement('div');
-      row.className = 'row-item';
-      row.innerHTML = `<div class="row-info"><strong>${t.title} ${t.eliteOnly ? '(ELİT)' : ''}</strong><small>${t.reward}</small></div>`;
+      const mini = document.createElement('canvas');
+      mini.width = 74; mini.height = 36;
+      const mctx = mini.getContext('2d');
+      mctx.translate(37, 18);
+      drawCarShape(mctx, m.shape, m.color, 44, 22);
+
+      const title = document.createElement('strong');
+      title.textContent = `#${m.id} ${m.name}`;
+      const stat = document.createElement('span');
+      stat.textContent = `Hasar x${m.dmg.toFixed(2)} • Hız ${m.spd}`;
+
       const btn = document.createElement('button');
       btn.type = 'button';
-      if (claimed) {
-        btn.className = 'act-btn done';
-        btn.textContent = 'ALINDI';
-      } else if (unlocked) {
+      if (selected) {
         btn.className = 'act-btn green';
-        btn.textContent = 'ÖDÜLÜ AL';
-        btn.onclick = () => {
-          save.claimedPass[t.lv] = true;
-          save.scrap += t.scrap;
-          if (t.unlockPlasma) save.plasmaUnlocked = true;
-          persist();
-        };
+        btn.textContent = 'SEÇİLİ';
+      } else if (unlocked) {
+        btn.className = 'act-btn blue';
+        btn.textContent = 'SEÇ';
+        btn.onclick = () => { save.selectedCar = m.id; persist(); };
       } else {
         btn.className = 'act-btn done';
-        btn.textContent = t.eliteOnly && !save.elitePass ? 'ELİT GEREKİR' : `SV.${t.lv} KİLİTLİ`;
+        btn.textContent = 'ÇARKTA (6K)';
       }
-      row.appendChild(btn);
-      box.appendChild(row);
+
+      tile.appendChild(mini);
+      tile.appendChild(title);
+      tile.appendChild(stat);
+      tile.appendChild(btn);
+      grid.appendChild(tile);
     });
+  }
+
+  function renderPass50() {
+    const box = document.getElementById('rp-list');
+    const lv = getRpLevel();
+    box.innerHTML = '';
+    for (let i = 1; i <= 50; i++) {
+      const row = document.createElement('div');
+      row.className = 'row-item';
+      const reached = lv >= i;
+      const rewardScrap = i * 120;
+      row.innerHTML = `<div class="row-info"><strong>RP Seviye ${i} ${reached ? '✓' : ''}</strong><small>+${rewardScrap} Hurda Kademe Bonusu</small></div><span class="act-btn ${reached ? 'purple' : 'done'}">${reached ? 'AÇIK' : 'SV.' + i}</span>`;
+      box.appendChild(row);
+    }
+  }
+
+  let pendingBuy = null;
+  function askBuy(label, price, fn) {
+    pendingBuy = fn;
+    document.getElementById('pay-title').textContent = label;
+    document.getElementById('pay-price').textContent = price;
+    document.getElementById('modal-pay').style.display = 'flex';
   }
 
   function bindTap(el, fn) {
@@ -377,30 +456,99 @@
     el.addEventListener('touchstart', e => { e.preventDefault(); fn(); }, { passive: false });
   }
 
-  bindTap(document.getElementById('open-vip'), () => { document.getElementById('modal-vip').style.display = 'flex'; });
+  bindTap(document.getElementById('open-mem'), () => { document.getElementById('modal-mem').style.display = 'flex'; });
+  bindTap(document.getElementById('open-wheel'), () => {
+    const wCanvas = document.getElementById('wheel-canvas');
+    const wCtx = wCanvas.getContext('2d');
+    wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+    wCtx.save(); wCtx.translate(80, 36);
+    const c = getCar();
+    drawCarShape(wCtx, c.shape, c.color, 76, 36);
+    wCtx.restore();
+    document.getElementById('modal-wheel').style.display = 'flex';
+  });
+  bindTap(document.getElementById('open-garage'), () => { document.getElementById('modal-garage').style.display = 'flex'; });
   bindTap(document.getElementById('open-pass'), () => { document.getElementById('modal-pass').style.display = 'flex'; });
-  bindTap(document.getElementById('open-shop'), () => { document.getElementById('modal-shop').style.display = 'flex'; });
-  bindTap(document.getElementById('open-duo'), () => { document.getElementById('modal-duo').style.display = 'flex'; });
 
   document.querySelectorAll('[data-close]').forEach(btn => {
     bindTap(btn, () => { document.getElementById(btn.getAttribute('data-close')).style.display = 'none'; });
   });
 
-  bindTap(document.getElementById('toggle-vip-btn'), () => { save.vip = !save.vip; persist(); });
-  bindTap(document.getElementById('vip-gift-btn'), () => {
-    if (!save.vip) save.vip = true;
-    save.scrap += 250;
-    player.hp = getMaxHp();
+  bindTap(document.getElementById('buy-prem-btn'), () => {
+    if (save.premVip) return;
+    askBuy('Premium VIP Üyelik', '50 TL', () => {
+      save.premVip = true;
+      save.scrap += 2500;
+      persist();
+    });
+  });
+
+  bindTap(document.getElementById('buy-lite-btn'), () => {
+    if (save.liteMem) return;
+    askBuy('Ucuz Üyelik Paketi', '20 TL', () => {
+      save.liteMem = true;
+      save.scrap += 800;
+      persist();
+    });
+  });
+
+  bindTap(document.getElementById('claim-free-btn'), () => {
+    if (save.freeClaimed) return;
+    save.freeClaimed = true;
+    save.scrap += 300;
     persist();
   });
-  bindTap(document.getElementById('toggle-pass-btn'), () => { save.elitePass = !save.elitePass; persist(); });
-  bindTap(document.getElementById('toggle-duo-btn'), () => { save.duoActive = !save.duoActive; persist(); });
-  bindTap(document.getElementById('up-duo-btn'), () => {
-    if (save.scrap >= 120) {
-      save.scrap -= 120;
-      save.duoLv++;
-      persist();
+
+  bindTap(document.getElementById('pay-ok'), () => {
+    if (typeof pendingBuy === 'function') pendingBuy();
+    pendingBuy = null;
+    document.getElementById('modal-pay').style.display = 'none';
+  });
+
+  let spinning = false;
+  bindTap(document.getElementById('spin-wheel-btn'), () => {
+    if (spinning) return;
+    if (save.scrap < 6000) {
+      document.getElementById('wheel-result').textContent = 'En az 6.000 Hurda lazım!';
+      return;
     }
+    save.scrap -= 6000;
+    spinning = true;
+    persist();
+
+    const wCanvas = document.getElementById('wheel-canvas');
+    const wCtx = wCanvas.getContext('2d');
+    const resEl = document.getElementById('wheel-result');
+    let ticks = 0;
+    const timer = setInterval(() => {
+      const pick = CAR_MODELS[Math.floor(Math.random() * CAR_MODELS.length)];
+      wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+      wCtx.save(); wCtx.translate(80, 36);
+      drawCarShape(wCtx, pick.shape, pick.color, 76, 36);
+      wCtx.restore();
+      resEl.textContent = `Çekiliyor: #${pick.id} ${pick.name}...`;
+      ticks++;
+      if (ticks >= 14) {
+        clearInterval(timer);
+        const finalCar = CAR_MODELS[Math.floor(Math.random() * CAR_MODELS.length)];
+        wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+        wCtx.save(); wCtx.translate(80, 36);
+        drawCarShape(wCtx, finalCar.shape, finalCar.color, 76, 36);
+        wCtx.restore();
+
+        if (!save.unlockedCars.includes(finalCar.id)) {
+          save.unlockedCars.push(finalCar.id);
+          save.selectedCar = finalCar.id;
+          resEl.textContent = `KAZANDIN! #${finalCar.id} ${finalCar.name} açıldı!`;
+        } else {
+          save.scrap += 2000;
+          save.selectedCar = finalCar.id;
+          resEl.textContent = `#${finalCar.id} ${finalCar.name} zaten vardı • +2.000 Hurda iade!`;
+        }
+        spinning = false;
+        persist();
+      }
+    }, 85);
   });
 
   const joyZone = document.getElementById('joy-zone');
@@ -417,19 +565,16 @@
   const joy = { active: false, id: null, dx: 0, dy: 0 };
   const maxR = 40;
 
-  function updateKnob(clientX, clientY) {
-    const rect = joyZone.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    let dx = clientX - cx;
-    let dy = clientY - cy;
-    const dist = Math.hypot(dx, dy);
-    if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-    joy.dx = dx / maxR;
-    joy.dy = dy / maxR;
+  function updateKnob(cx0, cy0) {
+    const r = joyZone.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    let dx = cx0 - cx, dy = cy0 - cy;
+    const d = Math.hypot(dx, dy);
+    if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+    joy.dx = dx / maxR; joy.dy = dy / maxR;
     joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
   }
-
   function resetKnob() {
     joy.active = false; joy.id = null; joy.dx = 0; joy.dy = 0;
     joyKnob.style.transform = 'translate(0px, 0px)';
@@ -454,21 +599,20 @@
   window.addEventListener('mouseup', () => { firing = false; });
 
   bindTap(dashBtn, () => {
-    if (dashCooldown <= 0 && player.stamina >= 25) {
-      player.stamina -= 25;
-      dashCooldown = 0.65;
+    if (dashCooldown <= 0 && player.stamina >= 30) {
+      player.stamina -= 30;
+      dashCooldown = 0.9;
       const mx = joy.dx || ((keys['d'] || keys['arrowright']) ? 1 : 0) - ((keys['a'] || keys['arrowleft']) ? 1 : 0);
       const my = joy.dy || ((keys['s'] || keys['arrowdown']) ? 1 : 0) - ((keys['w'] || keys['arrowup']) ? 1 : 0);
       const ang = (mx || my) ? Math.atan2(my, mx) : player.aimAngle;
-      player.x = Math.max(player.r, Math.min(WORLD_SIZE - player.r, player.x + Math.cos(ang) * 115));
-      player.y = Math.max(player.r, Math.min(WORLD_SIZE - player.r, player.y + Math.sin(ang) * 115));
+      player.x = Math.max(player.r, Math.min(WORLD_SIZE - player.r, player.x + Math.cos(ang) * 125));
+      player.y = Math.max(player.r, Math.min(WORLD_SIZE - player.r, player.y + Math.sin(ang) * 125));
     }
   });
 
   bindTap(weaponBtn, () => {
-    const list = activeWeapons();
-    weaponIdx = (weaponIdx + 1) % list.length;
-    weaponBtn.textContent = list[weaponIdx].name;
+    weaponIdx = (weaponIdx + 1) % weapons.length;
+    weaponBtn.textContent = weapons[weaponIdx].name;
   });
 
   bindTap(pauseBtn, () => {
@@ -479,70 +623,37 @@
 
   let bullets = [];
   let zombies = [];
-  let pickups = [];
-
-  const obstacles = [
-    { x: 760, y: 760, w: 150, h: 95 },
-    { x: 1420, y: 820, w: 165, h: 110 },
-    { x: 820, y: 1480, w: 170, h: 100 },
-    { x: 1480, y: 1420, w: 140, h: 140 }
-  ];
 
   function spawnZombie() {
     const ang = Math.random() * Math.PI * 2;
-    const dist = 430 + Math.random() * 260;
+    const dist = 360 + Math.random() * 260;
     const zx = Math.max(30, Math.min(WORLD_SIZE - 30, player.x + Math.cos(ang) * dist));
     const zy = Math.max(30, Math.min(WORLD_SIZE - 30, player.y + Math.sin(ang) * dist));
-    const roll = Math.random();
-    const isBoss = roll < 0.08 && elapsed > 20;
-    const fast = !isBoss && roll < 0.3;
+    const brute = Math.random() < 0.25;
     zombies.push({
       x: zx, y: zy,
-      r: isBoss ? 25 : (fast ? 13 : 16),
-      hp: isBoss ? 220 + elapsed * 1.5 : (fast ? 36 + elapsed * 0.45 : 62 + elapsed * 0.75),
-      speed: isBoss ? 68 : (fast ? 140 : 85 + Math.min(48, elapsed * 0.25)),
-      color: isBoss ? '#f97316' : (fast ? '#a855f7' : '#4ade80'),
-      reward: isBoss ? 35 : 7
+      r: brute ? 21 : 15,
+      hp: (brute ? 140 : 75) + elapsed * 1.4,
+      speed: (brute ? 115 : 155) + Math.min(75, elapsed * 0.6),
+      dmg: brute ? 46 : 28,
+      color: brute ? '#f97316' : '#ef4444'
     });
   }
 
-  function shootFrom(x, y, ang, w, dmgMult, colorOverride) {
-    for (let i = 0; i < w.pellets; i++) {
-      const a = ang + (Math.random() - 0.5) * w.spread;
-      bullets.push({
-        x: x + Math.cos(a) * 20,
-        y: y + Math.sin(a) * 20,
-        vx: Math.cos(a) * w.speed,
-        vy: Math.sin(a) * w.speed,
-        dmg: w.dmg * dmgMult,
-        color: colorOverride || w.color,
-        life: 1.15
-      });
-    }
-  }
-
   function resetGame() {
-    player.x = WORLD_SIZE / 2;
-    player.y = WORLD_SIZE / 2;
+    player.x = SAFE_ZONE.x;
+    player.y = SAFE_ZONE.y;
     player.maxHp = getMaxHp();
     player.hp = player.maxHp;
-    player.speed = getMoveSpeed();
     player.stamina = 100;
     player.kills = 0;
-    ally.x = player.x + 48;
-    ally.y = player.y + 42;
-    const list = activeWeapons();
-    if (weaponIdx >= list.length) weaponIdx = 0;
-    weaponBtn.textContent = list[weaponIdx].name;
     elapsed = 0;
     spawnTimer = 0;
     shotCooldown = 0;
     dashCooldown = 0;
-    duoCooldown = 0;
     bullets = [];
     zombies = [];
-    pickups = [];
-    for (let i = 0; i < 8; i++) spawnZombie();
+    for (let i = 0; i < 16; i++) spawnZombie();
   }
 
   function startGame() {
@@ -557,25 +668,12 @@
 
   bindTap(document.getElementById('start-btn'), startGame);
 
-  function nearestZombie(fromX, fromY) {
-    if (!zombies.length) return null;
-    let best = zombies[0];
-    let bestD = Math.hypot(best.x - fromX, best.y - fromY);
-    for (const z of zombies) {
-      const d = Math.hypot(z.x - fromX, z.y - fromY);
-      if (d < bestD) { bestD = d; best = z; }
-    }
-    return { z: best, dist: bestD };
-  }
-
   function update(dt) {
     elapsed += dt;
     if (shotCooldown > 0) shotCooldown -= dt;
     if (dashCooldown > 0) dashCooldown -= dt;
-    if (duoCooldown > 0) duoCooldown -= dt;
 
-    let mx = joy.dx;
-    let my = joy.dy;
+    let mx = joy.dx, my = joy.dy;
     if (!joy.active) {
       if (keys['d'] || keys['arrowright']) mx += 1;
       if (keys['a'] || keys['arrowleft']) mx -= 1;
@@ -585,113 +683,96 @@
       if (len > 1) { mx /= len; my /= len; }
     }
 
-    const sprinting = (keys['shift'] || joy.active) && player.stamina > 2 && (Math.abs(mx) + Math.abs(my) > 0.1);
-    const curSpeed = sprinting ? player.speed * 1.26 : player.speed;
-    player.stamina = sprinting ? Math.max(0, player.stamina - 20 * dt) : Math.min(100, player.stamina + 18 * dt);
+    const spd = getSpeed();
+    player.x = Math.max(player.r, Math.min(WORLD_SIZE - player.r, player.x + mx * spd * dt));
+    player.y = Math.max(player.r, Math.min(WORLD_SIZE - player.r, player.y + my * spd * dt));
+    player.stamina = Math.min(100, player.stamina + 16 * dt);
 
-    player.x = Math.max(player.r, Math.min(WORLD_SIZE - player.r, player.x + mx * curSpeed * dt));
-    player.y = Math.max(player.r, Math.min(WORLD_SIZE - player.r, player.y + my * curSpeed * dt));
-
-    for (const ob of obstacles) {
-      const cx = Math.max(ob.x, Math.min(player.x, ob.x + ob.w));
-      const cy = Math.max(ob.y, Math.min(player.y, ob.y + ob.h));
-      const dx = player.x - cx;
-      const dy = player.y - cy;
-      const d = Math.hypot(dx, dy);
-      if (d < player.r && d > 0) {
-        player.x += (dx / d) * (player.r - d);
-        player.y += (dy / d) * (player.r - d);
-      }
+    const safeNow = inSafeZone();
+    document.getElementById('hud-zone').textContent = safeNow ? 'SIĞINAKTA' : 'DIŞ BÖLGE';
+    if (safeNow) {
+      player.hp = Math.min(player.maxHp, player.hp + 14 * dt);
     }
 
-    const near = nearestZombie(player.x, player.y);
-    if (near) {
-      player.aimAngle = Math.atan2(near.z.y - player.y, near.z.x - player.x);
+    if (zombies.length > 0) {
+      let best = zombies[0], bestD = Math.hypot(best.x - player.x, best.y - player.y);
+      for (const z of zombies) {
+        const d = Math.hypot(z.x - player.x, z.y - player.y);
+        if (d < bestD) { bestD = d; best = z; }
+      }
+      player.aimAngle = Math.atan2(best.y - player.y, best.x - player.x);
     } else if (Math.abs(mx) + Math.abs(my) > 0.1) {
       player.aimAngle = Math.atan2(my, mx);
     }
 
     if ((firing || keys[' '] || keys['f']) && shotCooldown <= 0) {
-      const list = activeWeapons();
-      const w = list[weaponIdx % list.length];
+      const w = weapons[weaponIdx];
       shotCooldown = w.delay;
-      shootFrom(player.x, player.y, player.aimAngle, w, getDmgMult(), save.vip ? '#facc15' : w.color);
-    }
-
-    if (save.duoActive) {
-      const targetX = player.x - Math.cos(player.aimAngle) * 44 - Math.sin(player.aimAngle) * 34;
-      const targetY = player.y - Math.sin(player.aimAngle) * 44 + Math.cos(player.aimAngle) * 34;
-      ally.x += (targetX - ally.x) * Math.min(1, 5 * dt);
-      ally.y += (targetY - ally.y) * Math.min(1, 5 * dt);
-      const allyNear = nearestZombie(ally.x, ally.y);
-      if (allyNear && allyNear.dist < 430) {
-        ally.angle = Math.atan2(allyNear.z.y - ally.y, allyNear.z.x - ally.x);
-        if (duoCooldown <= 0) {
-          duoCooldown = Math.max(0.16, 0.36 - save.duoLv * 0.03);
-          shootFrom(ally.x, ally.y, ally.angle, baseWeapons[0], 0.75 + save.duoLv * 0.25, '#7dd3fc');
-        }
+      for (let i = 0; i < w.pellets; i++) {
+        const a = player.aimAngle + (Math.random() - 0.5) * w.spread;
+        bullets.push({
+          x: player.x + Math.cos(a) * 24,
+          y: player.y + Math.sin(a) * 24,
+          vx: Math.cos(a) * w.speed,
+          vy: Math.sin(a) * w.speed,
+          dmg: w.dmg * getDmgMult(),
+          color: save.premVip ? '#facc15' : w.color,
+          life: 1.0
+        });
       }
     }
 
     spawnTimer -= dt;
-    const spawnInterval = Math.max(0.42, 1.45 - elapsed * 0.015);
-    if (spawnTimer <= 0 && zombies.length < 48) {
+    const interval = Math.max(0.24, 0.85 - elapsed * 0.015);
+    if (spawnTimer <= 0 && zombies.length < 75) {
       spawnZombie();
-      spawnTimer = spawnInterval;
+      spawnTimer = interval;
     }
 
     for (let i = bullets.length - 1; i >= 0; i--) {
       const b = bullets[i];
-      b.x += b.vx * dt;
-      b.y += b.vy * dt;
-      b.life -= dt;
+      b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
       if (b.life <= 0) { bullets.splice(i, 1); continue; }
-
-      let hit = false;
       for (let j = zombies.length - 1; j >= 0; j--) {
         const z = zombies[j];
         if (Math.hypot(z.x - b.x, z.y - b.y) < z.r + 4) {
           z.hp -= b.dmg;
-          hit = true;
+          bullets.splice(i, 1);
           if (z.hp <= 0) {
             player.kills += 1;
-            if (player.kills > save.bestKills) save.bestKills = player.kills;
-            const gained = save.vip ? Math.ceil(z.reward * 1.5) : z.reward;
-            save.scrap += gained;
-            save.rp += save.elitePass ? 20 : 10;
-            if (Math.random() < 0.24) pickups.push({ x: z.x, y: z.y });
+            const mult = save.premVip ? 1.45 : (save.liteMem ? 1.2 : 1);
+            save.scrap += Math.round((z.r > 18 ? 140 : 65) * mult);
+            save.rp += 15;
             zombies.splice(j, 1);
           }
           break;
         }
       }
-      if (hit) bullets.splice(i, 1);
     }
 
     for (let i = zombies.length - 1; i >= 0; i--) {
       const z = zombies[i];
+      const dSafe = Math.hypot(z.x - SAFE_ZONE.x, z.y - SAFE_ZONE.y);
+      if (dSafe < SAFE_ZONE.r + z.r) {
+        const outAng = Math.atan2(z.y - SAFE_ZONE.y, z.x - SAFE_ZONE.x);
+        z.x = SAFE_ZONE.x + Math.cos(outAng) * (SAFE_ZONE.r + z.r + 2);
+        z.y = SAFE_ZONE.y + Math.sin(outAng) * (SAFE_ZONE.r + z.r + 2);
+        continue;
+      }
       const ang = Math.atan2(player.y - z.y, player.x - z.x);
       z.x += Math.cos(ang) * z.speed * dt;
       z.y += Math.sin(ang) * z.speed * dt;
-      if (Math.hypot(player.x - z.x, player.y - z.y) < player.r + z.r) {
-        player.hp = Math.max(0, player.hp - 18 * dt);
+      if (!safeNow && Math.hypot(player.x - z.x, player.y - z.y) < player.r + z.r) {
+        player.hp = Math.max(0, player.hp - z.dmg * dt);
         if (player.hp <= 0) {
           running = false;
           persist();
-          document.querySelector('#overlay h1').textContent = 'YIKILDIN!';
-          document.getElementById('menu-desc').textContent = `${player.kills} zombi avladın • Toplam Hurda: ${save.scrap}`;
-          document.getElementById('start-btn').textContent = 'YENİDEN BAŞLA';
+          document.querySelector('#overlay h1').textContent = 'PARÇALANDIN!';
+          document.getElementById('menu-desc').textContent = `Aşırı zor modda ${player.kills} leş aldın • Hurda: ${save.scrap}`;
+          document.getElementById('start-btn').textContent = 'TEKRAR DENE (AŞIRI ZOR)';
           overlay.style.display = 'flex';
           return;
         }
-      }
-    }
-
-    for (let i = pickups.length - 1; i >= 0; i--) {
-      const p = pickups[i];
-      if (Math.hypot(player.x - p.x, player.y - p.y) < player.r + 14) {
-        player.hp = Math.min(player.maxHp, player.hp + 28);
-        pickups.splice(i, 1);
       }
     }
 
@@ -700,14 +781,14 @@
     document.getElementById('st-bar').style.width = `${player.stamina}%`;
     document.getElementById('scrap-txt').textContent = save.scrap;
     document.getElementById('kills-txt').textContent = player.kills;
-    document.getElementById('wave-txt').textContent = Math.floor(elapsed / 25) + 1;
-    const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
-    const secs = String(Math.floor(elapsed % 60)).padStart(2, '0');
-    document.getElementById('time-txt').textContent = `${mins}:${secs}`;
+    document.getElementById('wave-txt').textContent = Math.floor(elapsed / 20) + 1;
+    const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+    const s = String(Math.floor(elapsed % 60)).padStart(2, '0');
+    document.getElementById('time-txt').textContent = `${m}:${s}`;
   }
 
   function draw() {
-    ctx.fillStyle = '#0e131b';
+    ctx.fillStyle = '#0a0e14';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     const camX = player.x - canvas.width / 2;
@@ -719,38 +800,37 @@
     ctx.strokeStyle = 'rgba(255,255,255,0.04)';
     ctx.lineWidth = 1;
     const grid = 80;
-    const startX = Math.max(0, Math.floor(camX / grid) * grid);
-    const endX = Math.min(WORLD_SIZE, camX + canvas.width + grid);
-    const startY = Math.max(0, Math.floor(camY / grid) * grid);
-    const endY = Math.min(WORLD_SIZE, camY + canvas.height + grid);
-
+    const sx = Math.max(0, Math.floor(camX / grid) * grid);
+    const ex = Math.min(WORLD_SIZE, camX + canvas.width + grid);
+    const sy = Math.max(0, Math.floor(camY / grid) * grid);
+    const ey = Math.min(WORLD_SIZE, camY + canvas.height + grid);
     ctx.beginPath();
-    for (let x = startX; x <= endX; x += grid) { ctx.moveTo(x, startY); ctx.lineTo(x, endY); }
-    for (let y = startY; y <= endY; y += grid) { ctx.moveTo(startX, y); ctx.lineTo(endX, y); }
+    for (let x = sx; x <= ex; x += grid) { ctx.moveTo(x, sy); ctx.lineTo(x, ey); }
+    for (let y = sy; y <= ey; y += grid) { ctx.moveTo(sx, y); ctx.lineTo(ex, y); }
     ctx.stroke();
+
+    // Başlangıç Güvenli Bölgesi
+    ctx.fillStyle = 'rgba(34, 197, 94, 0.08)';
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(SAFE_ZONE.x, SAFE_ZONE.y, SAFE_ZONE.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#86efac';
+    ctx.font = 'bold 12px system-ui';
+    ctx.textAlign = 'center';
+    ctx.fillText('BAŞLANGIÇ SIĞINAĞI', SAFE_ZONE.x, SAFE_ZONE.y - SAFE_ZONE.r + 18);
 
     ctx.strokeStyle = '#ef4444';
     ctx.lineWidth = 3;
     ctx.strokeRect(0, 0, WORLD_SIZE, WORLD_SIZE);
 
-    for (const ob of obstacles) {
-      ctx.fillStyle = '#242d3b';
-      ctx.fillRect(ob.x, ob.y, ob.w, ob.h);
-      ctx.strokeStyle = '#475569';
-      ctx.strokeRect(ob.x, ob.y, ob.w, ob.h);
-    }
-
-    for (const p of pickups) {
-      ctx.fillStyle = '#22c55e';
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
     for (const b of bullets) {
       ctx.fillStyle = b.color;
       ctx.beginPath();
-      ctx.arc(b.x, b.y, 4, 0, Math.PI * 2);
+      ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -761,30 +841,12 @@
       ctx.fill();
     }
 
-    if (save.duoActive) {
-      ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.arc(ally.x, ally.y, ally.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#e0f2fe';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(ally.x, ally.y);
-      ctx.lineTo(ally.x + Math.cos(ally.angle) * (ally.r + 8), ally.y + Math.sin(ally.angle) * (ally.r + 8));
-      ctx.stroke();
-    }
-
-    ctx.fillStyle = save.vip ? '#facc15' : '#ef4444';
-    ctx.beginPath();
-    ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = '#f8fafc';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(player.x, player.y);
-    ctx.lineTo(player.x + Math.cos(player.aimAngle) * (player.r + 10), player.y + Math.sin(player.aimAngle) * (player.r + 10));
-    ctx.stroke();
+    const car = getCar();
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.rotate(player.aimAngle);
+    drawCarShape(ctx, car.shape, save.premVip ? '#facc15' : car.color, 44, 24);
+    ctx.restore();
 
     ctx.restore();
   }
@@ -798,7 +860,7 @@
     rafId = requestAnimationFrame(loop);
   }
 
-  refreshMenus();
+  refreshUI();
   draw();
 })();
 </script>
